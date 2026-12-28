@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Фукуок</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#c4182b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Фукуок"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#03211e);--ink:light-dark(#0c2f2b,#f1fbf4);--mut:light-dark(#456660,#a9cbc2);--sea:light-dark(#00695f,#6fe0cd);--pool:light-dark(#fff0bd,#0c3b35);--line:light-dark(#f0cf6c,#1f5a50);--hot:light-dark(#c4182b,#ff8b7d);--btn:light-dark(#00695f,#ffcb3d);--btnink:light-dark(#fff,#2a1500);--warn:light-dark(#ffe1dc,#4b2020);--red:#c4182b;--sun:#ffcb3d;
+--tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath fill='%23fff6d8' d='M0 0h44v44H0z'/%3E%3Cg fill='%2300695f'%3E%3Cpath d='M0 0h15A15 15 0 0 1 0 15zM44 0v15A15 15 0 0 1 29 0zM0 44V29a15 15 0 0 1 15 15zM44 44H29a15 15 0 0 1 15-15z'/%3E%3C/g%3E%3Cg fill='%23fff6d8'%3E%3Cpath d='M0 0h8a8 8 0 0 1-8 8zM44 0v8a8 8 0 0 1-8-8zM0 44v-8a8 8 0 0 1 8 8zM44 44h-8a8 8 0 0 1 8-8z'/%3E%3C/g%3E%3Cpath fill='%23c4182b' d='M22 5q4 9 0 17-4-8 0-17zM22 39q4-9 0-17-4 8 0 17zM5 22q9-4 17 0-8 4-17 0zM39 22q-9-4-17 0 8 4 17 0z'/%3E%3Ccircle cx='22' cy='22' r='4.5' fill='%23ffcb3d'/%3E%3C/svg%3E")}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:"Dela Gothic One","Nunito Sans",sans-serif;font-weight:400;line-height:1.18;margin:0}
+h2{font-size:25px}h3{font-size:18px;line-height:1.3}p{margin:8px 0 0}a{color:var(--sea)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.w{max-width:720px;margin:auto;padding:0 16px}
+.b{min-height:44px;border:1.5px solid var(--btn);border-radius:12px;background:none;color:var(--btn);font-weight:700;padding:8px 14px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.b.f{background:var(--btn);color:var(--btnink)}
+.note{background:var(--warn);border-radius:14px;padding:12px 14px;margin-top:14px}
+.mut{color:var(--mut)}section[hidden]{display:none}.view{padding-top:22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--red);color:var(--sun);padding-top:18px}
+h1{font-size:clamp(28px,8.6vw,46px)}#count{color:#fff;font-weight:700;margin-top:4px}
+.top{display:flex;gap:14px;align-items:center}.top[hidden]{display:none}.top img{border-radius:16px;flex:none;box-shadow:0 0 0 2px #ffcb3d}
+.tl{height:22px;background:var(--tile) 0 0/22px}
+</style>
+<header id="hd"><div class="w top"><img src="icon-180.png" alt="" width="64" height="64"><div><h1>Фукуок</h1><div id="count">1–7 января 2027</div></div></div><nav class="days" id="days" aria-label="Дни"></nav><div class="tl"></div></header>
+
+<style>
+.days{display:flex;gap:12px;overflow-x:auto;padding:0 16px 16px;margin:14px auto 0;max-width:752px;scrollbar-width:none;background:linear-gradient(#fff6d8,#fff6d8) 0 5px/100% 2px no-repeat;background-attachment:local}.days::-webkit-scrollbar{display:none}
+.days button{flex:none;position:relative;width:58px;height:58px;margin-top:17px;border:0;border-radius:46%/50%;background:repeating-linear-gradient(90deg,#0000 0 10px,#c4182b26 10px 11.5px),var(--sun);color:#5d0a14;font:400 20px/1 "Dela Gothic One","Nunito Sans",sans-serif;padding:0}
+.days button::before{content:"";position:absolute;left:18px;right:18px;top:-6px;height:7px;border-radius:3px 3px 0 0;background:#5d0a14;box-shadow:0 -6px 0 -2.5px #fff6d8}
+.days button::after{content:"";position:absolute;left:26px;width:6px;bottom:-9px;height:10px;background:var(--sun);border-radius:0 0 3px 3px}
+.days small{display:block;font:700 13px/1.2 "Nunito Sans",sans-serif}.days [aria-pressed=true]{background:#fff;box-shadow:0 0 0 4px #ffcb3d,0 0 26px 6px #ffe9a0}
+.pc{background:#fff;color:#0c2f2b;padding:10px 10px 14px;margin:22px 2px 0;transform:rotate(-1.2deg);box-shadow:0 1px 2px #0004,0 12px 26px -10px #0007;position:relative}
+.pc img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.pc h2{margin-top:12px;color:#c4182b}.pc p{margin-top:4px}
+.st{position:absolute;right:20px;top:20px;width:70px;padding:10px 0 8px;text-align:center;background:radial-gradient(circle,#0000 0 3px,#fff 3.4px) -5px -5px/10px 10px;color:#00695f;transform:rotate(4deg);font:700 13px/1.1 "Nunito Sans",sans-serif}
+.st b{display:block;font:400 31px/1.05 "Dela Gothic One",sans-serif;color:#c4182b}.st::before{content:"";position:absolute;inset:5px;background:#fff6d8;z-index:-1}.st{z-index:1}
+.go{width:100%;min-height:56px;margin-top:20px;font-size:18px;gap:10px}.go svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+figure{margin:10px 0 0}figure img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;background:var(--pool)}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+#day ol{list-style:none;margin:26px 0 0;padding:0}
+#day li{display:grid;grid-template-columns:62px minmax(0,1fr);padding-bottom:26px;position:relative}
+#day li::before{content:"";position:absolute;left:20px;top:44px;bottom:0;width:3px;border-radius:3px;background:var(--line)}#day li:last-child::before{display:none}
+.tick{width:44px;height:44px;border-radius:50%;border:3px solid var(--btn);background:var(--bg);padding:0;font-size:22px;font-weight:800;line-height:1;color:transparent}
+.tick[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.tm{color:var(--hot);font-weight:800;font-size:17px}.done h3{text-decoration:line-through;opacity:.65}
+dl{margin:8px 0 0;display:grid;gap:6px}dl div{display:block}dt{display:inline;font-weight:800}dd{display:inline;margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.now{background:var(--pool);border-radius:16px;margin:0 -8px 18px;padding:12px 8px}
+</style>
+<main><section id="v-plan"><div class="w" id="day"></div></section>
+
+<style>
+#map{position:sticky;top:0;z-index:2;height:clamp(300px,48svh,540px);background:#8edbd6;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#map>svg{position:absolute;inset:0;width:100%;height:100%}#map .ln{pointer-events:none}
+.pin{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border:3px solid #fff;border-radius:50%;background:#00695f center/cover;box-shadow:0 2px 6px #0006;padding:0;color:#fff;font:400 18px/1 "Dela Gothic One",sans-serif}
+.pin i{position:absolute;right:-9px;top:-9px;min-width:23px;height:23px;padding:0 5px;border-radius:12px;background:#c4182b;border:2px solid #fff;font:800 13px/19px "Nunito Sans",sans-serif;color:#fff}
+.pin.on{border-color:#ffcb3d;box-shadow:0 0 0 3px #c4182b,0 3px 10px #0008;z-index:3}.pin svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;display:block;margin:auto}
+.zm{position:absolute;right:10px;top:10px;display:grid;gap:8px;z-index:4}.zm button{width:44px;height:44px;border:0;border-radius:12px;background:#fff;color:#0c2f2b;font-size:24px;font-weight:700;box-shadow:0 1px 5px #0005;padding:0}
+.cr{position:absolute;left:0;bottom:0;background:#fffc;color:#0c2f2b;font-size:13px;padding:1px 7px;z-index:4}.cr a{color:inherit}
+#lg{padding:16px 0;border-bottom:1px solid var(--line)}#lg .nav{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:10px;align-items:center;text-align:center}#lg .nav .b{font-size:24px;padding:0;min-height:52px}#lg h3{margin:0}
+.mode{display:inline-block;border-radius:9px;padding:2px 10px;font-weight:800;color:#fff;background:#c4182b}.mode.walk{background:#00695f}.mode.boat{background:#1450a3}.mode.cable{background:#8a3ab0}
+.lr{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:10px 0}.lr>span:first-child{width:52px;height:52px;border-radius:50%;background:var(--btn) center/cover;color:var(--btnink);font:400 18px/52px "Dela Gothic One",sans-serif;text-align:center}.lr b,.lr small{display:block}.lr small{font-size:14px;color:var(--mut)}.lr.on{background:var(--pool);margin:0 -8px;padding:10px 8px;width:calc(100% + 16px);border-radius:14px}
+</style>
+<section id="v-island" hidden><div id="map" role="group" aria-label="Карта маршрута"><svg id="ms" aria-hidden="true"></svg><svg class="ln" id="ml" aria-hidden="true"></svg><div id="pins"></div><div class="zm"><button id="zi" aria-label="Приблизить">+</button><button id="zo" aria-label="Отдалить">−</button><button id="za" aria-label="Показать весь день"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div><div class="cr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div></div>
+<div class="w"><div id="lg"></div><div id="legs"></div><div class="note"><b>Как не потеряться.</b> Отель стоит на главной улице Trần Hưng Đạo, от него считаются все поездки. Эта карта показывает план, а не ваше место. Для навигации открывайте Google Maps и скачайте там офлайн-карту Фукуока ещё дома.</div></div></section>
+
+<style>
+.ck{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 0}
+.ck i{width:32px;height:32px;border:3px solid var(--btn);border-radius:10px;font-style:normal;font-weight:800;text-align:center;line-height:26px;color:transparent}.ck[aria-pressed=true] i{background:var(--btn);color:var(--btnink)}.ck[aria-pressed=true] span b{text-decoration:line-through;opacity:.65}
+.ck small{display:block;font-size:14px;color:var(--mut)}#v-list h3{margin-top:26px}.bar{height:14px;border-radius:9px;background:var(--pool);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--btn)}.bar i.over{background:var(--hot)}
+</style>
+<section id="v-list" class="view w" hidden><h2>Сборы и брони</h2><p id="lp"></p><div class="bar"><i id="lb"></i></div><div id="lists"></div>
+<h3>Нельзя ввозить и вывозить</h3><p>Ввозить нельзя: вейпы и электронные сигареты, дроны, колбасу, казы и любое мясо. Вывозить нельзя: ракушки, чучела животных и донги.</p></section>
+
+<style>
+.big{font:400 clamp(29px,9vw,46px)/1.1 "Dela Gothic One","Nunito Sans",sans-serif;margin-top:4px}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:18px;background:var(--pool);padding:16px;border-radius:18px}form label{font-weight:700;font-size:14px;align-self:end}form input,form select{display:block;width:100%;min-height:48px;margin-top:4px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:8px 12px;font-size:17px}
+.full{grid-column:1/-1}.cat{margin-top:14px}.cat div:first-child{display:flex;justify-content:space-between;gap:12px}.cat .bar{margin-top:5px}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}.ex button{border:0;background:none;height:44px;font-size:24px;color:var(--hot)}#v-money h3{margin-top:30px}
+.wal{border-radius:20px;padding:16px;margin-top:16px}.wal p{margin-top:4px}.wal.cash{background:#ffcb3d;color:#3b0a10}.wal.card{background:#00695f;color:#fff}#v-money li{margin-top:8px}#v-money ul{padding-left:20px}
+</style>
+<section id="v-money" class="view w" hidden><h2>Деньги</h2>
+<div class="wal cash"><b>Наличные, осталось</b><div class="big" id="left"></div><p id="leftk"></p><p>400 000 тенге → около 865 $ → около 22,2 млн донгов</p></div>
+<div class="wal card"><b>Карта Halyk, резерв</b><div class="big" id="cardl"></div><p id="cardk"></p></div>
+<button class="ck" data-c="dep" id="depb"><i>✓</i><span><b>Депозит 150 $ отдан наличными</b><small>Отметьте при заселении. Около 3,9 млн донгов временно вычтутся из остатка. Снимите отметку, когда вернут 7 января.</small></span></button>
+<form id="ef"><label>Сумма, тысяч донгов<input id="amt" inputmode="decimal" placeholder="350" autocomplete="off"></label><label>На что<select id="cat"></select></label><label class="full">Чем платили<select id="src"><option value="cash">Наличные донги</option><option value="card">Карта Halyk (резерв)</option></select></label><div class="full mut" id="hint">350 = 350 000 донгов. Три последних нуля не пишем.</div><button class="b f full">Записать трату</button></form><p id="msg" role="status"></p>
+<h3>Обмен: как не потерять</h3><ul><li><b>Дома:</b> меняйте тенге на доллары. Просите купюры по 100 $, новые, без надрывов и надписей.</li><li><b>1 января:</b> обменяйте в аэропорту Фукуока 100–150 $ на первые дни. Это праздник и выходные, банки откроются только в понедельник, 4 января.</li><li><b>С 4 января:</b> остальное меняйте в банке частями, с 8:00 до 15:30.</li><li><b>Храните раздельно:</b> доллары в сейфе, с собой донги на день, карта отдельно от наличных.</li></ul>
+<form id="gf"><label class="full">Сколько донгов вышло на самом деле, тысяч<input id="got" inputmode="decimal" placeholder="22200" autocomplete="off"></label><div class="full mut" id="goth"></div><button class="b full">Обновить бюджет</button></form>
+<h3>План и факт</h3><div id="cats"></div>
+<h3>Ваши траты</h3><div id="exs"></div>
+<h3>Перевести в тенге</h3><form id="cf"><label class="full">Цена, тысяч донгов<input id="conv" inputmode="decimal" value="100" autocomplete="off"></label><div class="full"><b id="cout" style="font-size:22px"></b><br><span class="mut">По курсу на 28 декабря: 1000 донгов ≈ 17,5 тенге, 1 доллар ≈ 26 000 донгов. Обменник даст чуть хуже.</span></div></form></section>
+
+<style>
+.ph{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;display:block}.ph b{display:block;font-size:20px;color:var(--sea)}.ph span{display:block}#v-help h3{margin-top:30px}
+.tel{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}.tel a{flex:none;font-weight:800;font-size:18px;min-height:44px;display:flex;align-items:center;white-space:nowrap}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{font-weight:800;cursor:pointer;min-height:28px}
+</style>
+<section id="v-help" class="view w" hidden><h2>Помощь на месте</h2>
+<h3>Кому звонить</h3><div id="tels"></div>
+<h3>Покажите фразу на экране</h3><p class="mut">Нажмите, и она откроется крупно. Произношение примерное.</p><div id="phs"></div>
+<h3>Что значат эти слова</h3><div id="glo"></div>
+<h3>Правила, которые берегут деньги</h3><ul><li>Байк не берите без международных прав образца 1968 года с категорией A. В памятке туриста написано, что права не нужны, но за это штрафуют на 2–4 млн донгов.</li><li>Морепродукты взвешивают. Цену за килограмм спрашивайте до заказа.</li><li>В отеле снимите номер и полотенца на видео до того, как разложите вещи: от этого зависит возврат депозита.</li><li>Воду пейте только из бутылок. Ночью и после алкоголя не купайтесь.</li></ul>
+<h3>Чьи это фото и карта</h3><details><summary>Авторы и лицензии</summary><p id="cred"></p></details></section></main>
+
+<style>
+.tabs::before{content:"";display:block;height:6px;background:var(--tile) 0 0/12px}.tabs{position:fixed;inset:auto 0 0;background:var(--bg);z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}.tabs div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:720px;margin:auto}
+.tabs button{border:0;background:none;height:64px;font-size:13px;font-weight:700;color:var(--mut);padding:0}.tabs svg{display:block;margin:0 auto 3px;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.tabs [aria-current=page]{color:var(--hot)}
+dialog{border:0;border-radius:22px;padding:24px 20px;width:min(620px,calc(100% - 24px));background:var(--bg);color:var(--ink)}dialog::backdrop{background:#04191dcc}#dv{font-size:clamp(26px,7.5vw,40px);font-weight:800;line-height:1.25;margin:10px 0;overflow-wrap:anywhere}#da{font-size:21px;line-height:1.35}
+</style>
+<nav class="tabs" aria-label="Разделы"><div id="tabs"></div></nav>
+<dialog id="dlg" aria-labelledby="dt"><div id="dt" class="mut"></div><div id="dv" lang="vi"></div><div id="da" lang="vi"></div><div class="acts"><button class="b" id="dc">Скопировать</button><button class="b f" id="dx">Закрыть</button></div></dialog>
+
+<script src="map.js"></script>
+<script>{
+const $=i=>document.getElementById(i),fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/\s/g,'\u00a0'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const P={
+hotel:['Hawaii Phu Quoc Resort','68 Trần Hưng Đạo, Dương Đông, Phú Quốc',10.20656,103.96236,'ChIJY-A4rmGMpzER6aQFvFhHXzI'],
+coral:['Nhà Hàng Coral BBQ Phú Quốc','144 Đường 30 Tháng 4, Phú Quốc',10.21625,103.96894,'ChIJ76RSnCiNpzERjARcgbdmG_A'],
+sunset:['Thị trấn Hoàng Hôn (Sunset Town)','An Thới, Phú Quốc',10.0269,104.00792,'ChIJH_PX_b6VpzERKTtTpGV5YXk'],
+anba:['ANBA COFFEE','131 Trần Hưng Đạo, Khu Phố 7, Phú Quốc',10.19719,103.96898,'ChIJZ4DYfi6NpzERwk2Xbd77-PU'],
+yuju:['YUJU SPA Phu Quoc','99A Trần Hưng Đạo, Khu phố 7, Phú Quốc',10.20405,103.9644,'ChIJCT7IJHeNpzERsmyKSQegiig'],
+ocsen:['OCSEN Beach Bar & Club','Hẻm 124 Trần Hưng Đạo, Phú Quốc',10.19354,103.96423,'ChIJ1aeQ29SNpzERQ6q22sUKYRc'],
+rach:['Bãi Sao Biển Rạch Vẹm','Rạch Vẹm, Gành Dầu, Phú Quốc',10.37204,103.93732,'ChIJlddLY8chCDERL4SIdM24sOk'],
+six:['40six Beach Haus','ĐT45, Gành Dầu, Phú Quốc',10.37158,103.83854,'ChIJUSiG3bwfCDERXQXaBO_K75o'],
+n90:['Nhà hàng N90 Buffet BBQ & Hotpot','90-92 Trần Hưng Đạo, Khu phố 7, Phú Quốc',10.20326,103.96418,'ChIJlwOh_huNpzERpJ_ERD8hSnU'],
+safari:['Vinpearl Safari Phú Quốc','Bãi Dài, Gành Dầu, Phú Quốc',10.33704,103.89145,'ChIJ2bp76JUfCDER2BAKZAkG66c'],
+vin:['VinWonders Phú Quốc','Bãi Dài, Gành Dầu, Phú Quốc',10.34073,103.85405,'ChIJgwI3D_8fCDERzTBdqPmUa9M'],
+gw:['Grand World Phú Quốc','Bãi Dài, Gành Dầu, Phú Quốc',10.32753,103.86254,'ChIJsVJiYJgfCDEREGwr3wXP14A'],
+fiona:['FIONA SPA','20 Trần Hưng Đạo, Khu 1, Phú Quốc',10.214,103.95887,'ChIJiyzaO4CNpzERTH6QKehpvBw'],
+khem:['Bãi Khem','An Thới, Phú Quốc',10.03668,104.03104,'ChIJ677owMeWpzERsRurcR7BOYE'],
+cable:['Ga cáp treo Hòn Thơm (Sun World)','Bãi Đất Đỏ, An Thới, Phú Quốc',10.02697,104.00724,'ChIJvxdKNoKWpzERAWSyG5rABsg'],
+kiss:['Cầu Hôn (Kiss Bridge)','Thị trấn Hoàng Hôn, An Thới, Phú Quốc',10.02803,104.00379,'ChIJG-HZ4ZaRpzERhjtO1_1kObg'],
+island:['Đảo Hòn Thơm','An Thới, Phú Quốc',9.9544,104.0168,''],rut:['Hòn Mây Rút','An Thới, Phú Quốc',9.91211,103.99055,'ChIJK4OPoo6-pzER8O_DDC9iptY'],
+air:['Sân bay quốc tế Phú Quốc (PQC)','Dương Tơ, Phú Quốc',10.1698,103.9931,'']};
+// шаг: id, время, заголовок, место, что это, как добраться, цена, совет
+const D=[
+{d:'31',w:'чт',date:'2026-12-31',t:'Новый год в аэропорту',s:'Самолёт взлетает в 01:05 ночи 1 января. Значит, ехать в аэропорт нужно вечером 31 декабря.',st:[
+['a1','19:00','Последняя проверка дома','','Паспорта, билеты, ваучер, страховка, QR-коды карты прибытия, доллары. Пауэрбанк лежит в ручной клади.','','','Поставьте телефоны на зарядку: билеты и QR будут в них.'],
+['a2','22:00','Быть в аэропорту Астаны','','Это за 3 часа до вылета. Сдаёте багаж, получаете посадочные, проходите контроль.','Проверьте статус рейса 9G224 на сайте аэропорта за сутки до вылета.','Багаж до 23 кг и ручная кладь до 7 кг у каждого. Объединять нельзя.','Полночь встретите в зале вылета. Напитки покупайте уже после контроля.'],
+['a3','01:05','Взлёт','','Лететь около 7 часов 45 минут. В самолёте дадут горячую еду.','','','Постарайтесь поспать, на Фукуоке будет уже утро.']]},
+{d:'1',w:'пт',date:'2027-01-01',t:'Барбекю и новогодний салют',s:'Прилёт, сон, корейский гриль и фейерверк над морем.',st:[
+['b1','10:50','Прилёт на Фукуок','','Паспортный контроль, багаж, выход. На выходе ищите людей с табличкой iTour Vietnam.','Покажите ваучер. Автобус ждёт группу до полутора часов и везёт в отель.','Уже оплачено в туре','Не ушли с группой вовремя, значит, едете сами. Такси до отеля около 120 000–180 000.'],
+['b2','14:00','Заселение и сон','hotel','Ваш отель. Попросят депозит 150 долларов или паспорт. Деньги вернут при выезде.','','Депозит 150 $, вернут 7 января','Сразу снимите номер и полотенца на видео. Потом поспите хотя бы час-полтора.'],
+['b3','16:30','Ужин в Coral BBQ','coral','Корейский гриль прямо в столе. Платите один раз и едите сколько хотите: мясо, морепродукты, овощи.','Такси 5 минут, пешком около 25.','Примерно 350 000–390 000 с человека','Приходите к открытию. Берите обычный набор: дорогой с сашими в отзывах ругают.'],
+['b4','18:00','Такси в Sunset Town','sunset','Городок на юге острова, похожий на Италию: цветные дома, лестницы, набережная у моря.','30–45 минут. В праздник машин мало, вызывайте сразу после ужина.','Около 285 000–450 000 в одну сторону','Займите место на набережной до 19:15.'],
+['b5','19:45','Салют над морем','sunset','Идёт шоу Symphony of the Sea: катера, вода, огонь и фейерверк. Билет нужен только на трибуну.','С набережной салют видно бесплатно.','0 (трибуна около 660 000 с человека)','Главный салют будет ночью 31-го, вы в это время ещё летите. Но 1 и 2 января обещают праздничные вечера с фейерверком. Точное время спросите у гида.'],
+['b6','20:20','Домой, спать','hotel','День был длинный, на второе шоу в 21:00 не оставайтесь.','Grab вызывайте сразу после салюта, пока не вышла толпа.','285 000–450 000','']],b:'Очень устали после перелёта? Перенесите салют на завтра: 2 января он тоже обещан.'},
+{d:'2',w:'сб',date:'2027-01-02',t:'Пляж, массаж, огненное шоу',s:'День для отдыха. Всё рядом с отелем, такси не нужно.',st:[
+['c1','10:00','Поздний завтрак и пляж','hotel','Завтрак входит в тур. Потом море и бассейн.','','0','Время завтрака спросите на ресепшене.'],
+['c2','12:30','Кофе в саду ANBA','anba','Красивая зелёная кофейня. Попробуйте яичный кофе: он сладкий, как десерт.','Пешком около 20 минут или такси.','Около 60 000–100 000 с человека','Хорошее место для фото среди зелени.'],
+['c3','15:00','Парный массаж','yuju','Салон на вашей улице. Массаж делают двоим одновременно.','Пешком 5 минут от отеля.','800 000–1 500 000 на двоих за 60–90 минут','Скажите «couple room», это кабинет на двоих. Лучше записаться утром.'],
+['c4','17:15','Закат и огненное шоу в OCSEN','ocsen','Бар прямо на песке: пуфы у воды, коктейли, диджей. Поздно вечером выступают артисты с огнём.','Пешком около 20 минут.','Напитки и закуски 300 000–500 000 на двоих. Вечером вход может стоить 80 000.','Солнце садится около 18:00. Шоу по отзывам около 22:00.']],b:'Хотите драйва? Днём на пляже предлагают парашют за катером и сап-доску. Цену договаривайте заранее. При ветре не катайтесь.'},
+{d:'3',w:'вс',date:'2027-01-03',t:'Дикие пляжи и буфет',s:'Утром едете на север острова, вечером едите сколько влезет.',st:[
+['d1','10:15','Выезд на север','rach','Едете на пляж, где на дне лежат красные морские звёзды.','Такси около часа, 25 км. Договоритесь с водителем, чтобы подождал и отвёз дальше.','Около 300 000','Связь там слабая, новую машину ловить трудно.'],
+['d2','11:00','Пляж морских звёзд','rach','Рыбацкая деревня Rạch Vẹm и мелкая прозрачная вода.','','Вход бесплатный','Звёзд не вынимайте из воды, они погибают. Фото лучше делать прямо сквозь воду.'],
+['d3','13:00','Обед в 40six Beach Haus','six','Спокойное кафе на пляже: пуфы, душ, купание. Гости катались здесь на каяке и плавали с маской.','Такси 45–60 минут, 27 км, часть дороги разбитая. Выезжайте от звёзд до 12:10.','Такси около 330 000, обед 300 000–500 000 на двоих','Можно остаться до 16:45. Дорога в отель займёт 35–45 минут и около 340 000.'],
+['d4','18:00','«Ешь сколько влезет»','n90','Буфет N90: платите за вход и берёте морепродукты, мясо, суп hotpot. Жарите сами.','Рядом с отелем: до него потом 8 минут пешком.','Около 350 000 с человека (цена 2025 года)','Спросите на входе, что входит в базовую цену. Лобстер стоит дороже.']],b:'Если кофейня за 13 $ была другая, идите в неё, а N90 пропустите.'},
+{d:'4',w:'пн',date:'2027-01-04',t:'Сафари и VinWonders',s:'Самый насыщенный день. Кроссовки, вода, дождевики.',st:[
+['e1','08:15','Выезд из отеля','safari','Едете на север, к паркам.','Такси 40–45 минут, 26 км.','Около 250 000–300 000','Билет-комбо на оба парка купите заранее онлайн.'],
+['e2','09:00','Сафари','safari','Большой зоопарк. Вы едете в автобусе, а тигры, жирафы и носороги ходят вокруг. Потом гуляете пешком.','','Комбо на оба парка 1 500 000 с человека','Сначала автобус, потом всё остальное. После 15:00 сюда не пускают.'],
+['e3','13:00','VinWonders','vin','Парк развлечений: горки, аквапарк и огромный аквариум в форме черепахи.','Между парками ходит автобус VinBus. По билету парка он бесплатный.','Входит в комбо','Порядок: горки, аквапарк (до 17:30), аквариум (до 18:00). Возьмите купальники.'],
+['e4','18:45','Вечернее шоу Once','vin','Представление у замка: артисты, вода, свет. Идёт 20 минут.','','Входит в комбо','Приходите за 15 минут. Парк закрывается в 19:30.'],
+['e5','19:40','Прогулка по Grand World','gw','Соседний городок в стиле Венеции: канал, лодки, фонарики. Здесь же ужин.','Такси 5 минут.','Вход 0, лодка 200 000 с человека','Лодки ходят до 20:30, поэтому сначала лодка, потом ужин.'],
+['e6','21:30','Обратно в отель','hotel','','Такси 25–40 минут.','Около 250 000','']],b:'Вечером вероятен дождь. Если польёт, пропустите Grand World и сразу езжайте в отель.'},
+{d:'5',w:'вт',date:'2027-01-05',t:'Острова на катере',s:'Белый песок, маска, рыбки. Вечером массаж ног.',st:[
+['f1','08:00','Вас забирают из отеля','hotel','Групповая экскурсия на быстром катере по маленьким островам на юге.','Обычно забирают от отеля. Время вам напишут при бронировании.','Около 36 $ (940 000) с человека, обед обычно включён','Бронируйте за день-два. Уточните, что входит трансфер, обед и маски.'],
+['f2','09:30','Плавание с маской и остров May Rut','','Останавливаетесь у кораллов, потом пляж с пальмами и обед.','','Подводная прогулка в шлеме за отдельную плату, около 600 000','Крем от солнца, полотенце, чехол для телефона. От укачивания выпейте таблетку заранее.'],
+['f3','16:00','Возвращение и отдых','hotel','Душ, сон.','','',''],
+['f4','18:30','Массаж ног и ужин','fiona','Салон ближе к центру городка. После него рядом много кафе.','Пешком 15 минут или такси.','Массаж около 300 000 с человека','']],b:'Сильный ветер или волны? Экскурсию могут отменить. Тогда отдыхайте, а деньги за бронь верните: берите тур с бесплатной отменой.'},
+{d:'6',w:'ср',date:'2027-01-06',t:'Большой финал на юге',s:'Лучший пляж, канатка над морем, Мост поцелуев.',st:[
+['g1','10:30','Пляж Khem','khem','Белый песок и пальмы. Главная фотосессия поездки.','Такси 35–45 минут.','Около 285 000–400 000','Устали? Пропустите его и езжайте сразу к 13:15 на канатку.'],
+['g2','13:15','Канатная дорога на остров Hòn Thơm','cable','Кабинка почти 8 километров летит над морем. На острове аквапарк Aquatopia и деревянная горка.','От пляжа такси 15–20 минут.','850 000 с человека: дорога туда и обратно, аквапарк, горки и Мост поцелуев','Канатка работает окнами. Днём вам нужно успеть в 13:30–14:00.'],
+['g3','16:15','Кабинка обратно','cable','Едете обратно в Sunset Town.','','Входит в билет','Не тяните: последние кабинки около 17:00. Расписание сфотографируйте на входе.'],
+['g4','17:30','Закат на набережной','sunset','Садитесь у воды и смотрите, как солнце уходит за мост.','','0','Мост на закате закрывают, это нормально. Туда вы пойдёте позже.'],
+['g5','18:30','Ужин на рынке VUI-Fest','sunset','Чистый ночной рынок у моря: гриль, лапша, фрукты, сувениры.','Пешком по набережной.','300 000–400 000 на двоих',''],
+['g6','21:00','Шоу Kiss of the Sea','kiss','Полчаса воды, лазеров и огня на сцене в море. В конце большой салют.','Приходите к 20:30.','Около 750 000 онлайн с человека, на кассе до 1 000 000','Если денег мало, убирайте именно его: салют бесплатно видно с набережной.'],
+['g7','21:45','Мост поцелуев','kiss','Две половины моста почти сходятся. Между ними 30 сантиметров, и пары целуются через зазор.','Работает до 23:00.','Входит в билет канатки или шоу','Пока вы гуляете, толпа разъедется, и такси вызвать проще.']],b:'Канатка закрыта из-за ветра? Останьтесь на пляже Khem до заката и потом езжайте в Sunset Town.'},
+{d:'7',w:'чт',date:'2027-01-07',t:'Последнее купание и домой',s:'Вылет в 16:40, в Астане будете в 23:10.',st:[
+['h1','08:00','Море и завтрак','hotel','Последнее купание, спокойный завтрак.','','0',''],
+['h2','11:30','Выселение до 12:00','hotel','Сдаёте номер, забираете депозит 150 долларов.','','','Без депозита не уезжайте. Если говорят про «пятна», покажите видео первого дня.'],
+['h3','13:00','Трансфер в аэропорт','air','Вас забирает автобус туроператора.','Точное время напишут на ресепшене 6 января после 20:00. 13:00 здесь только ориентир.','Уже оплачено в туре','Ждите в холле. Автобус опоздал больше чем на 15 минут, значит, звоните iTour.'],
+['h4','16:40','Взлёт','air','Рейс 9G225, летите около 8,5 часов.','','','Донги потратьте или обменяйте до вылета: вывозить их нельзя.']]}];
+const IM={a3:['plane','Самолёт вашей авиакомпании'],b2:['sunset','Закат на Фукуоке'],b3:['bbq','Так выглядит корейский гриль'],b4:['town','Улицы Sunset Town'],b5:['symph','Шоу Symphony of the Sea'],c2:['coffee','Яичный кофе, фото из Ханоя'],c4:['sunset','Закат на Фукуоке'],d2:['star','Морские звёзды на этом пляже'],e2:['tiger','Тигр в этом сафари'],e3:['vin','VinWonders с высоты'],e5:['gw','Grand World вечером'],f2:['sao','Вода у Фукуока: пляж Сао'],g1:['beach','Пляж с пальмами на Фукуоке'],g2:['cable','Кабинка над островами'],g4:['town','Улицы Sunset Town'],g6:['kshow','Салют над сценой Kiss of the Sea'],g7:['kiss','Мост поцелуев на закате'],h1:['beach','Пляж на Фукуоке']};
+const HERO=['plane','symph','sunset','star','vin','sao','kiss','beach'];
+const V='Vivu Vietnam, CC BY-SA 4.0',CR=[['Канатка, аквапарк, Sunset Town, оба шоу',V],['Мост поцелуев','Vivu Vietnam, CC BY 4.0'],['VinWonders','Shang358, CC0'],['Grand World','松岡明芳, CC BY-SA 4.0'],['Морские звёзды','Alexey Komarov, CC BY-SA 4.0'],['Тигр','Khoitran1957, CC BY-SA 4.0'],['Закат','Elmschrat, CC0'],['Пляж Сао','Trantuonglam, CC BY-SA 4.0'],['Пляж с пальмами','dronepicr, CC BY 2.0'],['Яичный кофе','travel oriented, CC BY-SA 2.0'],['Корейский гриль','suksim, CC BY 2.0'],['Самолёт','Dltl2010, CC0']];
+// остановки дня: место, подпись, время, фото
+const RT=[[],
+[['air','Аэропорт','10:50','plane'],['hotel','Отель','14:00',''],['coral','Coral BBQ','16:30','bbq'],['sunset','Салют в Sunset Town','19:45','symph'],['hotel','Отель','21:00','']],
+[['hotel','Отель','12:00',''],['anba','Кофейня ANBA','12:30','coffee'],['yuju','Массаж в Yuju Spa','15:00',''],['ocsen','Закат в OCSEN','17:15','sunset'],['hotel','Отель','22:30','']],
+[['hotel','Отель','10:15',''],['rach','Морские звёзды','11:15','star'],['six','40six Beach Haus','13:00',''],['n90','Буфет N90','18:00',''],['hotel','Отель','20:00','']],
+[['hotel','Отель','08:15',''],['safari','Сафари','09:00','tiger'],['vin','VinWonders','13:00','vin'],['gw','Grand World','19:40','gw'],['hotel','Отель','22:00','']],
+[['hotel','Отель','08:00',''],['cable','Порт на юге','09:00','','Вас везёт экскурсия. Порт назовут при бронировании, здесь он показан примерно.'],['rut','Остров May Rut','10:30','sao','На катере. Путь показан примерно, по дороге остановки для плавания.'],['hotel','Отель','16:00','','Катер и автобус экскурсии.'],['fiona','Массаж ног, Fiona Spa','18:30','']],
+[['hotel','Отель','09:45',''],['khem','Пляж Khem','10:30','beach'],['cable','Станция канатки','13:15','cable'],['island','Аквапарк на Hòn Thơm','14:00','aqua'],['sunset','Закат в Sunset Town','17:30','town'],['kiss','Шоу и Мост поцелуев','20:30','kiss'],['hotel','Отель','22:45','']],
+[['hotel','Отель','13:00',''],['air','Аэропорт','13:30','plane','Автобус туроператора, время уточните накануне.']]];
+const L=[['Карта прибытия и документы',[
+['k1','Заполнить карту прибытия на каждого','Сайт prearrival.immigration.gov.vn. Открывается за 72 часа до вылета. Тип визы: «Двустороннее освобождение». Рейс 9G224.'],['k2','Сохранить QR-коды скриншотом','Два кода, на обоих телефонах.'],['k3','Сверить имя и номер паспорта в билетах','Каждая буква как в загранпаспорте.'],['k4','Скачать билеты, ваучер и страховку','Чтобы открывались без интернета.'],['k22','Обменять 400 000 тенге на доллары','Выйдет около 865 $. Купюры новые, лучше по 100 $, не старше 2013 года.'],['k23','Положить 100 000 тенге на карту Halyk','Это резерв. Проверьте, что карта Visa или Mastercard, включены платежи за границей и вы помните PIN.'],['k5','Решить, чем отдать депозит 150 $','Наличными, картой или паспортом. Наличными это часть ваших 865 $, их вернут при выезде.']]],
+['Телефон',[['k6','Установить Grab и войти','Это такси, как Яндекс Go. Код придёт на казахстанский номер, поэтому сделайте дома. Платить можно наличными.'],['k7','Скачать офлайн-карту Фукуока','Google Maps, раздел офлайн-карт.'],['k8','Купить eSIM или симку в аэропорту','Без интернета такси не вызвать.']]],
+['Забронировать, оплата наличными',[['k9','VinWonders + Safari на 4 января','Комбо на один день, 1 500 000 с человека. Спросите у гида или в турагентстве рядом с отелем, где можно заплатить донгами.'],['k10','Катер по островам на 5 января','С трансфером, обедом и бесплатной отменой.'],['k11','Канатка на 6 января','850 000 с человека.'],['k12','Kiss of the Sea на 6 января','По желанию.']]],
+['Чемодан',[['k13','Крем от солнца и головные уборы','Днём 31–32 градуса.'],['k14','Два купальника на каждого','Один сохнет, второй на вас.'],['k15','Дождевики и чехлы для телефонов','Пригодятся 4 и 5 января.'],['k16','Кроссовки и лёгкая обувь',''],['k17','Аптечка','От живота, от укачивания, пластыри и ваши постоянные лекарства.'],['k18','Штатив с пультом','Для фото вдвоём.']]],
+['Ручная кладь',[['k19','Пауэрбанк до 10 000 мА·ч','Только в ручную кладь, в чемодан нельзя.'],['k20','Жидкости до 100 мл',''],['k21','Кофта в самолёт','']]]];
+const C=[['food','Еда',5.5],['tick','Канатка и шоу',3.2],['vin','VinWonders и сафари',3],['taxi','Такси',3],['boat','Острова',1.9],['spa','Массаж',1.8],['bar','Кофе, бары, пляж',1.3],['gift','Сувениры',1],['sim','Связь и чаевые',.6],['gw','Лодка в Grand World',.4],['oth','Другое (запас)',.5]];
+const I=[['rach','Пляж морских звёзд','25 км, около часа','star'],['six','40six Beach Haus','28 км, 35–45 минут',''],['safari','Сафари','26 км, 40–45 минут','tiger'],['vin','VinWonders','24 км, 30–40 минут','vin'],['gw','Grand World','22 км, 25–40 минут','gw'],['coral','Coral BBQ','2,5 км, 5 минут','bbq'],['fiona','Fiona Spa','1 км, 14 минут пешком',''],['hotel','Ваш отель','Trần Hưng Đạo, 68',''],['yuju','Yuju Spa','0,6 км, 8 минут пешком',''],['n90','Буфет N90','0,6 км, 8 минут пешком',''],['anba','Кофейня ANBA','1,6 км, 21 минута пешком','coffee'],['ocsen','Бар OCSEN','2,2 км, 30 минут пешком','sunset'],['air','Аэропорт','9 км, 15–20 минут','plane'],['khem','Пляж Khem','24 км, 35–45 минут','beach'],['sunset','Sunset Town','23 км, 30–45 минут','town'],['kiss','Мост поцелуев','в Sunset Town','kiss'],['island','Аквапарк на Hòn Thơm','20 минут на канатке','aqua'],['rut','Остров May Rut','на катере','sao']];
+const H=[['Cho tôi đến địa chỉ này','Отвезите меня по этому адресу','тё той ден диа ти най'],['Bao nhiêu tiền?','Сколько стоит?','бао ньеу тьен'],['Giá một ký bao nhiêu?','Сколько стоит килограмм?','за мот ки бао ньеу'],['Đắt quá! Giảm giá được không?','Очень дорого! Можно скидку?','дат куа, зям за дыок хонг'],['Không cay','Не остро','хонг кай'],['Không đá','Без льда','хонг да'],['Tính tiền','Счёт, пожалуйста','тинь тьен'],['Chụp giúp chúng tôi một tấm ảnh','Сфотографируйте нас, пожалуйста','тюп зюп тюнг той мот там ань'],['Nhà vệ sinh ở đâu?','Где туалет?','ня ве синь о дау'],['Xin chào','Здравствуйте','син тяо'],['Cảm ơn','Спасибо','кам он'],['Giúp tôi với!','Помогите!','зюп той вой']];
+const G=[['Grab и Xanh SM','Приложения такси. Цену видно до поездки, торговаться не нужно.'],['VinBus','Автобус на севере острова. С билетом парка бесплатный, иначе около 50 000.'],['Symphony of the Sea','Вечернее шоу с катерами и салютом, около 19:45.'],['Kiss of the Sea','Другое шоу, в 21:00. По вторникам его может не быть.'],['Hòn Thơm (Хон Том)','Маленький остров на юге, куда ведёт канатка.'],['Aquatopia','Аквапарк на этом острове. Входит в билет канатки.'],['Комбо','Один билет сразу на два места, дешевле, чем по отдельности.'],['Hotpot','Кипящий бульон на столе. Опускаете туда мясо и овощи.'],['Депозит','Залог отелю. Его возвращают, если в номере всё в порядке.'],['Карта прибытия (Arrival Card)','Онлайн-анкета для въезда. После неё получаете QR-код для пограничника.']];
+const T=[['Туроператор iTour Vietnam','+84 93 592 50 99'],['Полиция','113'],['Пожарные','114'],['Скорая','115'],['Посольство Казахстана, Ханой','+84 24 37180777']];
+
+const nb=x=>{for(const k in x)typeof x[k]==='string'?x[k]=x[k].replace(/(\d) (?=\d{3}(?!\d))/g,'$1\u00a0'):nb(x[k])};[D,L].forEach(nb);
+// данные: сразу в телефоне, затем в облаке страницы
+const K='pq27';let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+let col=null;const busy={};
+const keep=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+async function push(id){if(!col||busy[id]||!S[id]?.p)return;busy[id]=1;const {p,...v}=S[id];let ok=0;try{await col.doc(id).set(v);ok=1}catch(e){}busy[id]=0;if(ok&&S[id]){if(S[id].t===v.t){delete S[id].p;keep()}else push(id)}}
+const put=(id,v)=>{S[id]={...v,t:Date.now(),p:1};keep();draw();push(id)};
+const on=id=>!!S[id]?.on,flip=id=>put(id,{k:'c',on:!on(id)});
+const map=p=>'https://www.google.com/maps/search/?api=1&query='+p[2]+','+p[3]+(p[4]?'&query_place_id='+p[4]:'');
+const acts=k=>k?`<div class="acts"><a class="b" target="_blank" rel="noopener" href="${map(P[k])}">Фото и адрес в Google</a><button class="b" data-taxi="${k}">Показать таксисту</button></div>`:'';
+
+const vn=()=>new Date(Date.now()+7*36e5).toISOString(),today=()=>vn().slice(0,10);
+let cur=Math.max(0,D.findIndex(x=>x.date===today())),tab='plan';if(today()>'2027-01-07')cur=7;
+const row=(a,b)=>b?`<div><dt>${a} </dt><dd>${b}</dd></div>`:'';
+function drawDay(){const x=D[cur],isT=x.date===today(),tm=vn().slice(11,16);
+$('days').innerHTML=D.map((q,i)=>`<button data-day="${i}" aria-pressed="${i===cur}" aria-label="${q.d} ${i?'января':'декабря'}">${q.d}<small>${q.w}</small></button>`).join('');
+const nx=isT&&cur?x.st.find(s=>!on(s[0])&&s[1]>=tm):null;
+$('day').innerHTML=(nx?`<div class="now"><b class="tm">Дальше, ${nx[1]}</b><h3>${nx[2]}</h3></div>`:'')+`<div class="pc"><img src="${HERO[cur]}.jpg" alt=""><div class="st">Việt Nam<b>${x.d}</b>${cur?'января':'декабря'}</div><h2>${x.t}</h2><p>${x.s}</p></div>${cur?`<button class="b f go" data-tab="island"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Открыть карту дня</button>`:''}<ol>`+x.st.map(s=>`<li class="${on(s[0])?'done':''}"><button class="tick" data-c="${s[0]}" aria-pressed="${on(s[0])}" aria-label="Готово: ${s[2]}">✓</button><div><div class="tm">${s[1]}</div><h3>${s[2]}</h3>${IM[s[0]]?`<figure><img loading="lazy" src="${IM[s[0]][0]}.jpg" alt="${IM[s[0]][1]}"><figcaption>${IM[s[0]][1]}</figcaption></figure>`:''}${s[4]?`<p>${s[4]}</p>`:''}<dl>${row('Как добраться:',s[5])}${row('Цена:',s[6])}${row('Совет:',s[7])}</dl>${acts(s[3])}</div></li>`).join('')+`</ol>`+(x.b?`<div class="note"><b>Запасной план.</b> ${x.b}</div>`:'')+`<p class="mut">${cur?'Время вьетнамское: на 2 часа больше, чем в Казахстане.':'Время казахстанское.'} Цены в донгах, если не указано другое, ориентировочные.</p>`}
+function drawList(){const all=L.flatMap(g=>g[1]),n=all.filter(a=>on(a[0])).length;$('lp').textContent=`Готово ${n} из ${all.length}`;$('lb').style.width=n/all.length*100+'%';
+$('lists').innerHTML=L.map(g=>`<h3>${g[0]}</h3>`+g[1].map(a=>`<button class="ck" data-c="${a[0]}" aria-pressed="${on(a[0])}"><i>✓</i><span><b>${a[1]}</b><small>${a[2]}</small></span></button>`).join('')+(g===L[0]?'<div class="acts"><a class="b f" target="_blank" rel="noopener" href="https://prearrival.immigration.gov.vn/">Открыть карту прибытия</a></div>':'')).join('')}
+function drawMoney(){const E=Object.entries(S).filter(([i,v])=>v.k==='e'&&!v.del).sort((a,b)=>b[1].at-a[1].at),su=w=>E.reduce((a,[,v])=>a+((v.w==='card')===w?+v.a||0:0),0),sum=su(false),cs=su(true)*.0175,B=+S.got?.a||22.2e6,l=B-sum-(on('dep')?3.9e6:0);
+$('left').textContent=fmt(l);$('leftk').textContent=`донгов ≈ ${fmt(l*.0175)} тенге. Потрачено ${fmt(sum)} из ${fmt(B)}.`+(on('dep')?' Депозит вычтен.':'');$('cardl').textContent=fmt(1e5-cs)+' ₸';$('cardk').textContent=cs?`Потрачено около ${fmt(cs)} тенге. Точную сумму смотрите в приложении банка.`:'≈ 5,7 млн донгов. Не трогаем без необходимости.';$('depb').setAttribute('aria-pressed',on('dep'));$('goth').textContent=`Сейчас в расчёте ${fmt(B)} донгов.`;
+$('cats').innerHTML=C.map(c=>{const s=E.reduce((a,[,v])=>a+(v.c===c[0]?+v.a||0:0),0),m=c[2]*1e6;return`<div class="cat"><div><b>${c[1]}</b><span>${fmt(s/1e3)} из ${fmt(m/1e3)} тыс.</span></div><div class="bar"><i class="${s>m?'over':''}" style="width:${Math.min(100,s/m*100)}%"></i></div></div>`}).join('');
+$('exs').innerHTML=E.length?E.map(([i,v])=>{const d=new Date(+v.at);return`<div class="ex"><span>${esc((C.find(c=>c[0]===v.c)||['','Другое'])[1])}<br><small class="mut">${d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}${v.w==='card'?', карта':''}</small></span><b>${fmt(+v.a||0)}</b><button data-del="${esc(i)}" aria-label="Удалить трату">×</button></div>`}).join(''):'<p class="mut">Пока пусто. Записывайте траты сразу, и вы всегда будете знать остаток.</p>'}
+function draw(){drawDay();drawList();drawMoney()}
+const num=i=>parseFloat($(i).value.replace(/\s/g,'').replace(',','.'));
+const conv=()=>{const n=num('conv');$('cout').textContent=n>=0?`${fmt(n*1e3)} донгов ≈ ${fmt(n*17.5)} тенге ≈ ${(n/26).toLocaleString('ru-RU',{maximumFractionDigits:1})} $`:'Введите число'};
+$('cat').innerHTML=C.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');
+$('cred').innerHTML=CR.map(c=>`${c[0]}: ${c[1]}`).join('<br>')+'<br>Фото взяты с Wikimedia Commons, обрезаны и уменьшены. Контур острова и дороги: © участники OpenStreetMap (ODbL), маршруты посчитаны OSRM.';
+$('tels').innerHTML=T.map(t=>`<div class="tel"><span>${t[0]}</span><a href="tel:${t[1].replace(/ /g,'')}">${t[1]}</a></div>`).join('');
+$('phs').innerHTML=H.map((h,i)=>`<button class="ph" data-ph="${i}"><b lang="vi">${h[0]}</b><span>${h[1]}</span><span class="mut">${h[2]}</span></button>`).join('');
+$('glo').innerHTML=G.map(g=>`<details><summary>${g[0]}</summary><p>${g[1]}</p></details>`).join('');
+const N=[['plan','План','<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'],['island','Карта','<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>'],['list','Сборы','<path d="M3 6l2 2 3-4M3 14l2 2 3-4M12 6h9M12 14h9M12 20h9"/>'],['money','Деньги','<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2M3 10h18"/>'],['help','Помощь','<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 10h8"/>']];
+$('tabs').innerHTML=N.map(n=>`<button data-tab="${n[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${n[2]}</svg>${n[1]}</button>`).join('');
+function go(t,top){tab=N.some(n=>n[0]===t)?t:'plan';for(const n of N){$('v-'+n[0]).hidden=n[0]!==tab}document.querySelectorAll('[data-tab]').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('hd').hidden=tab!=='plan'&&tab!=='island';document.querySelector('#hd .w').hidden=tab==='island';if(top)scrollTo(0,0);if(tab==='island'){mid();openMap()}else stopDot()}
+const mid=()=>{const n=$('days'),b=n.children[cur];n.scrollLeft=b.offsetLeft-n.offsetLeft-n.clientWidth/2+29};
+let copy='';function show(a,v,d){$('dt').textContent=a;$('dv').textContent=v;$('da').textContent=d;copy=v+(d?', '+d:'');$('dc').textContent='Скопировать';$('dlg').showModal()}
+let undo=null;
+// карта дня
+const HOME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>',MD={taxi:['Такси','#c4182b',''],walk:['Пешком','#00695f','2 7'],boat:['Катер','#1450a3','9 7'],cable:['Канатка','#8a3ab0','1 8']};
+const mp=$('map'),pts=a=>'M'+a.map(p=>p.join(' ')).join('L');let W={x:330,y:131,w:365},leg=-1,raf=0,dot=0;
+const legs=()=>RT[cur].slice(1).map((s,i)=>{const f=RT[cur][i],g=LEG[f[0]+'>'+s[0]];return{f,s,m:g[0],km:g[1],min:g[2],p:g[3],note:s[4]}});
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function base(){const ls=legs();$('ms').innerHTML=`<defs><pattern id="wv" width="18" height="9" patternUnits="userSpaceOnUse"><path d="M0 5q4.5-4 9 0t9 0" fill="none" stroke="#fff" stroke-width=".5" opacity=".55"/></pattern></defs><path fill="url(#wv)" d="M-600-600h2200v2200h-2200z"/><g stroke="#fff7dd" stroke-width="7" stroke-linejoin="round" fill="#ffe08a">${GEO.land.map(a=>`<path vector-effect="non-scaling-stroke" d="${pts(a)}z"/>`).join('')}</g><g fill="#6cc083">${GEO.forest.map(a=>`<path d="${pts(a)}z"/>`).join('')}</g><g id="rd" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round">${['air>hotel','coral>sunset','hotel>rach','rach>six','six>n90','safari>vin','hotel>khem'].map(k=>`<path vector-effect="non-scaling-stroke" d="${pts(LEG[k][3])}"/>`).join('')}</g><g fill="none" stroke-linecap="round" stroke-linejoin="round">${ls.map((l,i)=>`<g id="l${i}"><path vector-effect="non-scaling-stroke" stroke="#fff" stroke-width="9" d="${pts(l.p)}"/><path vector-effect="non-scaling-stroke" stroke="${MD[l.m][1]}" stroke-width="5" stroke-dasharray="${MD[l.m][2]}" d="${pts(l.p)}"/></g>`).join('')}</g><circle id="dt0" fill="#ffcb3d" stroke="#0c2f2b" vector-effect="non-scaling-stroke" stroke-width="3" r="0"/>`;
+const by={};(cur?RT[cur]:I.map(q=>[q[0],q[1],'',q[3]])).forEach((s,i)=>{const o=by[s[0]]||(by[s[0]]={k:s[0],n:[],img:'',t:s[1]});o.n.push(i+1);o.img=o.img||s[3]});
+$('pins').innerHTML=Object.values(by).map(o=>`<button class="pin" data-pin="${o.k}" aria-label="${o.t}" ${o.img?`style="background-image:url(${o.img}.jpg)"`:''}>${o.k==='hotel'?HOME:o.img?'':o.t[0]}${cur?`<i>${o.n.join(', ')}</i>`:''}</button>`).join('')}
+function paint(){const w=mp.clientWidth,h=mp.clientHeight;if(!w)return;const k=w/W.w;$('ms').setAttribute('viewBox',`${W.x} ${W.y} ${W.w} ${h/k}`);
+$('rd').style.opacity=W.w<70?0:1;const c=$('dt0');if(c&&+c.getAttribute('r'))c.setAttribute('r',8/k);
+const A=[...$('pins').children].map(e=>{const p=XY[e.dataset.pin];return{e,ax:(p[0]-W.x)*k,ay:(p[1]-W.y)*k}});A.forEach(a=>{a.x=a.ax;a.y=a.ay-20});
+for(let n=0;n<60;n++)for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){const a=A[i],b=A[j];let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<56){if(d<.5){dx=Math.cos(i*2+j);dy=Math.sin(i*2+j);d=1}const m=(56-d)/2/d;a.x-=dx*m;a.y-=dy*m;b.x+=dx*m;b.y+=dy*m}}
+for(const a of A){if(a.ax>0&&a.ax<w&&a.ay>0&&a.ay<h){a.x=Math.min(w-28,Math.max(28,a.x));a.y=Math.min(h-28,Math.max(34,a.y))}a.e.style.left=a.x+'px';a.e.style.top=a.y+'px'}
+$('ml').innerHTML=A.map(a=>`<path d="M${a.ax} ${a.ay}L${a.x} ${a.y}" stroke="#0c2f2b" stroke-width="2.5"/><circle cx="${a.ax}" cy="${a.ay}" r="5" fill="#fff" stroke="#0c2f2b" stroke-width="2.5"/>`).join('')}
+function fly(P2,now){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const[x,y]of P2){a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)}
+const w=mp.clientWidth,h=mp.clientHeight,k=Math.min((w-110)/Math.max(c-a,5),(h-130)/Math.max(d-b,5)),T={w:w/k};T.x=(a+c)/2-T.w/2;T.y=(b+d)/2-h/k/2-14/k;cancelAnimationFrame(raf);
+if(now||calm()){W=T;paint();return}const F=W,t0=performance.now(),step=t=>{const q=Math.min(1,Math.max(0,(t-t0)/650)),e=q*q*(3-2*q),ww=F.w*Math.pow(T.w/F.w,e),z=Math.abs(T.w-F.w)<.01?e:(ww-F.w)/(T.w-F.w);W={w:ww,x:F.x+(T.x-F.x)*z,y:F.y+(T.y-F.y)*z};paint();if(q<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+function stopDot(){cancelAnimationFrame(dot);const c=$('dt0');c&&c.setAttribute('r',0)}
+function run(i){stopDot();if(calm())return;const p=document.querySelector(`#l${i} path`),c=$('dt0'),n=p.getTotalLength(),t0=performance.now();c.setAttribute('r',1);const f=t=>{const q=Math.min(1,Math.max(0,(t-t0-500)%3400)/2600),e=p.getPointAtLength(q*n);c.setAttribute('cx',e.x);c.setAttribute('cy',e.y);c.setAttribute('r',8*W.w/mp.clientWidth);dot=requestAnimationFrame(f)};dot=requestAnimationFrame(f)}
+const kmt=l=>l.km?`${String(l.km<10?Math.round(l.km*10)/10:Math.round(l.km)).replace('.',',')} км, ${l.m==='taxi'?'от ':'около '}${l.min} мин`:'';
+function setLeg(i,now){const ls=legs();leg=ls.length?Math.max(-1,Math.min(ls.length-1,i)):-1;ls.forEach((l,j)=>$('l'+j).style.opacity=leg<0||j===leg?1:.18);
+const l=ls[leg],A=l?[l.f[0],l.s[0]]:[];document.querySelectorAll('.pin').forEach(p=>p.classList.toggle('on',A.includes(p.dataset.pin)));
+if(!cur)$('lg').innerHTML='<h2>Все места поездки</h2><p>Выберите день вверху, и появится маршрут. Расстояния ниже считаны от отеля.</p>';
+else if(!l)$('lg').innerHTML=`<h2>${D[cur].t}</h2><p>Маршрут целиком. Нажимайте «Поехали», и карта проведёт вас от места к месту.</p><button class="b f go" data-leg="0">Поехали</button>`;
+else{const a=P[l.f[0]],b=P[l.s[0]],g=l.m==='taxi'||l.m==='walk';$('lg').innerHTML=`<div class="nav"><button class="b" data-leg="${leg-1}" aria-label="Назад">‹</button><div><div class="mut">Шаг ${leg+1} из ${ls.length}</div><h3>${l.f[1]} → ${l.s[1]}</h3></div><button class="b" data-leg="${leg+1}" ${leg===ls.length-1?'disabled style="opacity:.3"':''} aria-label="Дальше">›</button></div><p style="text-align:center"><span class="mode ${l.m}">${MD[l.m][0]}</span> ${kmt(l)}${l.m==='taxi'&&l.km?' без пробок':''}</p>${l.note?`<p>${l.note}</p>`:''}<p><b class="tm">${l.s[2]}</b> ${l.s[1]}</p>${l.s[3]?`<figure><img src="${l.s[3]}.jpg" alt="${l.s[1]}"></figure>`:''}<div class="acts">${g?`<a class="b f" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${a[2]},${a[3]}&destination=${b[2]},${b[3]}&travelmode=${l.m==='walk'?'walking':'driving'}">Путь в Google Maps</a>`:''}${g?`<button class="b" data-taxi="${l.s[0]}">Показать таксисту</button>`:''}</div>`}
+$('legs').innerHTML=cur?ls.map((l,j)=>`<button class="lr ${j===leg?'on':''}" data-leg="${j}"><span ${l.s[3]?`style="background-image:url(${l.s[3]}.jpg)"`:''}>${l.s[3]?'':j+2}</span><span><b>${l.s[2]} ${l.s[1]}</b><small>${MD[l.m][0]}${kmt(l)?': '+kmt(l):''}</small></span></button>`).join(''):I.map(q=>`<button class="lr" data-pin="${q[0]}"><span ${q[3]?`style="background-image:url(${q[3]}.jpg)"`:''}>${q[3]?'':q[1][0]}</span><span><b>${q[1]}</b><small>${q[2]}</small></span></button>`).join('');
+fly(l?l.p:cur?ls.flatMap(x=>x.p):I.map(q=>XY[q[0]]),now);l?run(leg):stopDot()}
+function openMap(){base();setLeg(-1,1)}
+function pinTap(k){if(cur){const i=RT[cur].findIndex(s=>s[0]===k);setLeg(Math.max(0,i-1))}else{const p=XY[k];document.querySelectorAll('.pin').forEach(e=>e.classList.toggle('on',e.dataset.pin===k));fly([[p[0]-15,p[1]-15],[p[0]+15,p[1]+15]]);scrollTo({top:0})}}
+function zoom(f,cx=mp.clientWidth/2,cy=mp.clientHeight/2){cancelAnimationFrame(raf);const k=W.w/mp.clientWidth,n=Math.min(900,Math.max(6,W.w*f)),r=n/mp.clientWidth;W={w:n,x:W.x+cx*(k-r),y:W.y+cy*(k-r)};paint()}
+const fg=new Map();let moved=0;
+mp.addEventListener('pointerdown',e=>{if(e.target.closest('.zm,.cr'))return;fg.set(e.pointerId,[e.clientX,e.clientY]);moved=0});
+addEventListener('pointermove',e=>{const o=fg.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY],k=W.w/mp.clientWidth;cancelAnimationFrame(raf);
+if(fg.size===1){moved+=Math.hypot(n[0]-o[0],n[1]-o[1]);W={...W,x:W.x-(n[0]-o[0])*k,y:W.y-(n[1]-o[1])*k};paint()}else{const q=[...fg].find(z=>z[0]!==e.pointerId)[1],d0=Math.hypot(o[0]-q[0],o[1]-q[1]),d1=Math.hypot(n[0]-q[0],n[1]-q[1]),b=mp.getBoundingClientRect();moved=99;if(d1>10)zoom(d0/d1,(n[0]+q[0])/2-b.left,(n[1]+q[1])/2-b.top)}fg.set(e.pointerId,n)});
+for(const t of['pointerup','pointercancel'])addEventListener(t,e=>fg.delete(e.pointerId));
+mp.addEventListener('click',e=>{if(moved>9){e.stopPropagation();e.preventDefault()}},true);
+mp.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const b=mp.getBoundingClientRect();zoom(e.deltaY>0?1.15:.87,e.clientX-b.left,e.clientY-b.top)},{passive:false});
+const mro=new ResizeObserver(()=>tab==='island'&&paint());mro.observe(mp);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset;
+if(q.day){const x=$('days').scrollLeft;cur=+q.day;drawDay();$('days').scrollLeft=x;mid();if(tab==='island')openMap()}
+else if(q.leg)setLeg(+q.leg);
+else if(q.pin)pinTap(q.pin);
+else if(b.id==='zi')zoom(.6);else if(b.id==='zo')zoom(1/.6);else if(b.id==='za')setLeg(-1)
+else if(q.tab)go(q.tab,1);
+else if(q.c){const f=q.c;const x=$('days').scrollLeft;flip(f);$('days').scrollLeft=x;document.querySelector(`#v-${tab} [data-c="${f}"]`)?.focus({preventScroll:true})}
+else if(q.taxi){const p=P[q.taxi];show('Покажите экран водителю',p[0],p[1])}
+else if(q.ph){const h=H[q.ph];show(h[1],h[0],'')}
+else if(q.del){undo=q.del;put(undo,{...S[undo],del:true});$('msg').innerHTML='Трата удалена. <button class="b" id="un">Вернуть</button>'}
+else if(b.id==='un'&&undo){put(undo,{...S[undo],del:false});$('msg').textContent='Трата возвращена.';undo=null}
+else if(b.id==='dx')$('dlg').close();
+else if(b.id==='dc')navigator.clipboard.writeText(copy).then(()=>b.textContent='Скопировано',()=>b.textContent='Не получилось')});
+$('ef').addEventListener('submit',e=>{e.preventDefault();const n=num('amt');if(!(n>0)){$('msg').textContent='Введите сумму больше нуля.';$('amt').focus();return}
+const at=Date.now();put('e'+at.toString(36)+Math.random().toString(36).slice(2,6),{k:'e',a:Math.round(n*1e3),c:$('cat').value,w:$('src').value,at});$('msg').textContent=`Записано: ${fmt(n*1e3)} донгов.`;$('amt').value='';$('src').value='cash';hint()});
+const hint=()=>{const n=num('amt');$('hint').textContent=n>0?`${fmt(n*1e3)} донгов ≈ ${fmt(n*17.5)} тенге`:'350 = 350 000 донгов. Три последних нуля не пишем.'};
+$('gf').addEventListener('submit',e=>{e.preventDefault();const n=num('got');if(!(n>0)){$('goth').textContent='Введите сумму больше нуля.';return}put('got',{k:'b',a:Math.round(n*1e3)});$('got').value=''});
+$('amt').addEventListener('input',hint);$('conv').addEventListener('input',conv);$('cf').addEventListener('submit',e=>e.preventDefault());
+const cd=()=>{const m=Date.UTC(2026,11,31,20,5)-Date.now(),h=Math.floor(m/36e5);$('count').textContent=m>0?`До вылета ${Math.floor(h/24)} дн. ${h%24} ч.`:today()<='2027-01-07'?`Сегодня день ${+today().slice(8)} из 7`:'Поездка завершена'};
+draw();conv();cd();go('plan');mid();setInterval(cd,6e4);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){cd();drawDay();mid()}});
+(async()=>{try{const db=await window.claude?.use?.('db');if(!db)return;col=db.collection('items');
+col.onSnapshot(s=>{if(s.metadata?.fromCache)return;let ch=0;for(const d of s.docs){const v=d.data(),o=S[d.id];if(!o||(!o.p&&o.t!==v.t)||(o.p&&v.t>o.t)){S[d.id]={...v};ch=1}}if(ch){keep();const x=$('days').scrollLeft;draw();$('days').scrollLeft=x}Object.keys(S).forEach(push)},()=>{})}catch(e){}})();
+addEventListener('online',()=>Object.keys(S).forEach(push));
+}</script>
+<script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body></html>
