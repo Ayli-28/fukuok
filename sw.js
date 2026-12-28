@@ -1,5 +1,5 @@
 // Хранит приложение в телефоне, чтобы оно открывалось без интернета
-const V='fukuok-88409822',F='fukuok-fonts',A=["./", "map.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "aqua.jpg", "bbq.jpg", "beach.jpg", "cable.jpg", "coffee.jpg", "gw.jpg", "kiss.jpg", "kshow.jpg", "plane.jpg", "sao.jpg", "star.jpg", "sunset.jpg", "symph.jpg", "tiger.jpg", "town.jpg", "vin.jpg"];
+const V='fukuok-8353e6a6',F='fukuok-fonts',A=["./", "map.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "aqua.jpg", "bbq.jpg", "beach.jpg", "cable.jpg", "coffee.jpg", "gw.jpg", "kiss.jpg", "kshow.jpg", "plane.jpg", "sao.jpg", "star.jpg", "sunset.jpg", "symph.jpg", "tiger.jpg", "town.jpg", "vin.jpg"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(A.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('fukuok-')&&x!==V&&x!==F).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 const net=async(q,n)=>{const r=await fetch(q);if(r.ok)(await caches.open(n)).put(q,r.clone());return r};

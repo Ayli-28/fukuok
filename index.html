@@ -309,5 +309,36 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){cd();draw
 col.onSnapshot(s=>{if(s.metadata?.fromCache)return;let ch=0;for(const d of s.docs){const v=d.data(),o=S[d.id];if(!o||(!o.p&&o.t!==v.t)||(o.p&&v.t>o.t)){S[d.id]={...v};ch=1}}if(ch){keep();const x=$('days').scrollLeft;draw();$('days').scrollLeft=x}Object.keys(S).forEach(push)},()=>{})}catch(e){}})();
 addEventListener('online',()=>Object.keys(S).forEach(push));
 }</script>
+<style>
+#ins{position:fixed;inset:0;z-index:50;background:#c4182b;color:#fff;overflow-y:auto;overscroll-behavior:contain}#ins[hidden]{display:none}
+#ins .in{max-width:480px;margin:auto;padding:calc(26px + env(safe-area-inset-top,0px)) 20px calc(28px + env(safe-area-inset-bottom,0px));text-align:center}
+#ins .ic{width:104px;height:104px;border-radius:25px;box-shadow:0 0 0 3px #ffcb3d,0 12px 28px #0006}#ins h2{color:#ffcb3d;font-size:33px;margin-top:16px}#ins p{margin:6px 0 0}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#8f0f20;border-radius:15px;padding:5px;margin-top:20px}.sg button{border:0;background:none;color:#fff;min-height:44px;border-radius:11px;font-weight:800}.sg [aria-pressed=true]{background:#ffcb3d;color:#4a0711}
+#ins ol{list-style:none;margin:14px 0 0;padding:4px 16px;background:#fff;color:#0c2f2b;border-radius:20px;text-align:left}#ins li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #f0cf6c}#ins li:last-child{border:0}
+#ins li svg{width:46px;height:46px;padding:10px;border-radius:13px;background:#fff0bd;fill:none;stroke:#00695f;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#ins small{display:block;font-size:14px;color:#456660}
+#ins .y{width:100%;min-height:54px;margin-top:16px;border:0;border-radius:14px;background:#ffcb3d;color:#4a0711;font-weight:800;font-size:18px}#ins .g{width:100%;min-height:48px;margin-top:10px;border:0;background:none;color:#fff;text-decoration:underline;font-weight:700}
+#ins .wn{background:#ffcb3d;color:#4a0711;border-radius:16px;padding:12px 14px;margin-top:16px;text-align:left}#ins .ft{font-size:14px;margin-top:14px}
+</style>
+<div id="ins" role="dialog" aria-modal="true" aria-labelledby="ih" hidden><div class="in"><img class="ic" src="icon-180.png" alt=""><h2 id="ih">Фукуок</h2><p>Поставьте приложение на экран телефона. Оно будет открываться одним касанием и без интернета.</p><div id="iw"></div><div class="sg"><button data-os="ios">iPhone</button><button data-os="and">Android</button></div><button class="y" id="ib" hidden>Установить приложение</button><ol id="il"></ol><button class="g" id="ix">Открыть без установки</button></div></div>
+<script>{
+const $=i=>document.getElementById(i),ua=navigator.userAgent,box=$('ins');
+const app=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+const inside=(ios&&!/Safari\//.test(ua))||/Telegram|WhatsApp|Instagram|FBAN|FBAV|; wv\)/i.test(ua);
+let ev=null,os=and?'and':'ios',skip=0;try{skip=sessionStorage.getItem('skip')}catch(e){}
+const s={share:'<path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/>',plus:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>',ok:'<path d="M5 13l4 4L19 7"/>',dots:'<path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="4"/>',tap:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',net:'<path d="M4 9a12 12 0 0 1 16 0M7 13a7.500 7.500 0 0 1 10 0M12 18v.01"/>'};
+const T={ios:[['share','Нажмите «Поделиться»','Квадрат со стрелкой внизу экрана. Если его не видно, сначала нажмите кнопку с тремя точками.'],['plus','Выберите «На экран "Домой"»','Прокрутите список вниз. Если пункта нет, откройте ссылку в Safari.'],['ok','Нажмите «Добавить»','Справа вверху. На экране появится иконка с пальмой.'],['net','Запустите с иконки','Подождите 20 секунд с интернетом, потом можно и без него.']],
+and:[['dots','Откройте меню Chrome','Три точки справа вверху.'],['plus','Нажмите «Добавить на главный экран»','Или «Установить приложение».'],['ok','Подтвердите: «Установить»','На экране появится иконка с пальмой.'],['net','Запустите с иконки','Подождите 20 секунд с интернетом, потом можно и без него.']]};
+const draw=()=>{document.querySelectorAll('[data-os]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.os===os));$('il').innerHTML=T[os].map(t=>`<li><svg viewBox="0 0 24 24" aria-hidden="true">${s[t[0]]}</svg><span><b>${t[1]}</b><small>${t[2]}</small></span></li>`).join('');$('ib').hidden=!(ev&&os==='and')};
+$('iw').innerHTML=inside?`<div class="wn"><b>Сначала откройте ссылку в ${ios?'Safari':'Chrome'}.</b> Сейчас она открыта внутри другого приложения. Нажмите в нём меню и выберите «Открыть в браузере».<button class="y" id="ic2">Скопировать ссылку</button></div>`:!ios&&!and?'<div class="wn"><b>Вы на компьютере.</b> Отправьте эту ссылку себе на телефон и откройте её там.<button class="y" id="ic2">Скопировать ссылку</button></div>':'';
+const lock=v=>{box.hidden=!v;document.documentElement.style.overflow=v?'hidden':''};
+if(!app&&!skip){draw();lock(1)}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;draw()});
+addEventListener('appinstalled',()=>{$('il').innerHTML='<li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><span><b>Готово!</b><small>Теперь открывайте «Фукуок» с иконки на экране.</small></span></li>';$('ib').hidden=true});
+box.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.os){os=b.dataset.os;draw()}
+else if(b.id==='ix'){try{sessionStorage.setItem('skip',1)}catch(x){}lock(0)}
+else if(b.id==='ib'&&ev){const p=ev;ev=null;p.prompt();await p.userChoice;draw()}
+else if(b.id==='ic2')navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>b.textContent='Скопировано',()=>b.textContent=location.host+location.pathname)});
+}</script>
 <script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body></html>
